@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive DOM Traversal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Profile Header */
+    header {
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-bottom: 2px solid #dee2e6;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    header h2 {
+      margin: 5px 0;
+      font-size: 16px;
+    }
+
+    section {
+      margin-top: 30px;
+      padding: 15px;
+      border-radius: 8px;
+      background-color: white;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title {
+      font-weight: bold;
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    /* DOM Tree Container */
+    #tree {
+      display: inline-block;
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    /* Buttons */
+    .controls {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin: 5px;
+      font-size: 14px;
+      background-color: #e0e0e0;
+      border: 1px solid #999;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #ccc;
+    }
+
+    /* Node Styling */
+    .node {
+      padding: 10px;
+      border: 2px solid #444;
+      border-radius: 8px;
+      margin: 10px;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .grandparent {
+      background-color: #cce5ff;
+    }
+
+    .parent {
+      background-color: #d4edda;
+    }
+
+    .child {
+      background-color: #fff3cd;
+    }
+
+    .highlight {
+      background-color: #fff176 !important;
+      border-color: #fbc02d;
+    }
+
+    .children {
+      margin-left: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    @media (max-width: 599px) {
+      body {
+        background-color: #cce5ff;
+      }
+    }
+
+    @media (min-width: 600px) and (max-width: 991px) {
+      body {
+        background-color: #d4edda;
+      }
+    }
+
+    @media (min-width: 992px) {
+      body {
+        background-color: #ffe5b4;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Student Profile Header  -->
+  <header>
+    <div class="section-title">Student Profile:</div>
+    <h2>Complete Name: Ivan Dominic L. Cañizo</h2>
+    <h2>Sex: Male</h2>
+    <h2>Address: Bolo, Tinorongan, Sagñay, Camarines Sur, Philippines</h2>
+    <h2>Course, Year, and Section: BSIT 2A</h2>
+    <h2>Name of School: Partido State University</h2>
+    <h2>Semester and Academic Year: 2nd Semester, AY 2024-2025</h2>
+    <h2>Subject Code and Title: PF2 - Event-Driven Programming</h2>
+    <h2>Name of Subject Instructor: Arjay F. Abio</h2>
+  </header>
+
+  <!-- DOM Tree  -->
+  <div id="tree">
+    <div class="node grandparent" data-level="grandparent">
+      Grandparent
+      <div class="children">
+        <div class="node parent" data-level="parent">
+          Parent 1
+          <div class="children">
+            <div class="node child" data-level="child">Child 1</div>
+            <div class="node child" data-level="child">Child 2</div>
+          </div>
+        </div>
+        <div class="node parent" data-level="parent">
+          Parent 2
+          <div class="children">
+            <div class="node child" data-level="child">Child 3</div>
+            <div class="node child" data-level="child">Child 4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Traversal Controls -->
+  <div class="controls">
+    <button onclick="traverseParent()">Traverse Up</button>
+    <button onclick="traverseFirstChild()">Traverse Down</button>
+    <button onclick="traverseNextSibling()">Traverse Next Sibling</button>
+    <button onclick="traversePreviousSibling()">Traverse Previous Sibling</button>
+    <button onclick="addChild()">Add Child</button>
+    <button onclick="deleteNode()">Delete Current</button>
+  </div>
+
+  <script>
+    let selectedNode = null;
+
+    // Attach selection listeners to all nodes
+    function attachNodeEvents() {
+      const nodes = document.querySelectorAll('.node');
+      nodes.forEach(node => {
+        node.addEventListener('click', function (e) {
+          e.stopPropagation(); // Prevent bubbling
+          selectNode(this);
+        });
+      });
+    }
+
+    // Highlight selected node
+    function selectNode(node) {
+      if (selectedNode) {
+        selectedNode.classList.remove('highlight');
+      }
+      selectedNode = node;
+      selectedNode.classList.add('highlight');
+    }
+
+    // Traverse to parent node
+    function traverseParent() {
+      if (!selectedNode) return;
+      const parent = selectedNode.parentElement.closest('.node');
+      if (parent) selectNode(parent);
+    }
+
+    // Traverse to first child node
+    function traverseFirstChild() {
+      if (!selectedNode) return;
+      const childrenContainer = selectedNode.querySelector('.children');
+      if (childrenContainer && childrenContainer.firstElementChild) {
+        selectNode(childrenContainer.firstElementChild);
+      }
+    }
+
+    // Traverse to next sibling
+    function traverseNextSibling() {
+      if (!selectedNode) return;
+      let sibling = selectedNode.nextElementSibling;
+      if (sibling && sibling.classList.contains('node')) {
+        selectNode(sibling);
+      }
+    }
+
+    // Traverse to previous sibling
+    function traversePreviousSibling() {
+      if (!selectedNode) return;
+      let sibling = selectedNode.previousElementSibling;
+      if (sibling && sibling.classList.contains('node')) {
+        selectNode(sibling);
+      }
+    }
+
+    // Add child node
+    function addChild() {
+      if (!selectedNode) return;
+      const level = selectedNode.getAttribute('data-level');
+
+      if (level === 'grandparent') {
+        // Add a new parent with two children
+        const newParent = document.createElement('div');
+        newParent.className = 'node parent';
+        newParent.setAttribute('data-level', 'parent');
+        newParent.textContent = 'New Parent';
+
+        const childrenDiv = document.createElement('div');
+        childrenDiv.className = 'children';
+
+        const child1 = document.createElement('div');
+        child1.className = 'node child';
+        child1.setAttribute('data-level', 'child');
+        child1.textContent = 'Child A';
+
+        const child2 = document.createElement('div');
+        child2.className = 'node child';
+        child2.setAttribute('data-level', 'child');
+        child2.textContent = 'Child B';
+
+        childrenDiv.appendChild(child1);
+        childrenDiv.appendChild(child2);
+        newParent.appendChild(childrenDiv);
+
+        const grandChildren = selectedNode.querySelector('.children');
+        grandChildren.appendChild(newParent);
+      }
+      else if (level === 'parent') {
+        // Add a child node
+        let childrenDiv = selectedNode.querySelector('.children');
+        if (!childrenDiv) {
+          childrenDiv = document.createElement('div');
+          childrenDiv.className = 'children';
+          selectedNode.appendChild(childrenDiv);
+        }
+
+        const newChild = document.createElement('div');
+        newChild.className = 'node child';
+        newChild.setAttribute('data-level', 'child');
+        newChild.textContent = 'New Child';
+        childrenDiv.appendChild(newChild);
+      }
+      else {
+        alert("Children cannot have children!");
+      }
+
+      attachNodeEvents(); // Reattach event listeners
+    }
+
+    // Delete selected node (with restrictions)
+    function deleteNode() {
+      if (!selectedNode) return;
+      const level = selectedNode.getAttribute('data-level');
+
+      if (level === 'grandparent') {
+        alert("Cannot delete the grandparent node.");
+        return;
+      }
+
+      const parentNode = selectedNode.parentElement.closest('.node');
+      selectedNode.remove();
+      if (parentNode) selectNode(parentNode);
+    }
+
+    // Initialize: Attach listeners
+    window.onload = () => {
+      attachNodeEvents();
+    };
+  </script>
+
+</body>
+</html>

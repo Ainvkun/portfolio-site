@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ivan Dominic Cañizo - Portfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+  <header class="main-header">
+    <div class="logo">
+      <h1>Ainvkun</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about-me">About Me</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#skill-set">Skill Set</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="home">
+      <div class="home">
+      <h2>Welcome to my Portfolio</h2>
+      </div>
+    </section>
+
+<section id="about-me">
+  <div class="about-container">
+    <div class="about-text">
+      <h2>Hi, I am Ivan Dominic Cañizo.</h2>
+      <p>
+        Currently at my 3rd year studying Bachelor of Science in Information Technology 
+        in Partido State University. An aspiring web developer.
+      </p>
+    </div>
+
+    <div class="about-image">
+      <figure>
+        <img src="https://static0.gamerantimages.com/wordpress/wp-content/uploads/2022/09/Character_Hu_Tao_Thumb.png" 
+             alt="Ivan Dominic Cañizo - Profile Picture" width="180" height="180">
+      </figure>
+    </div>
+  </div>
+</section>
+
+    <section id="resume">
+      <h2>Resume</h2>
+
+      <article class="education">
+        <h3>Education</h3>
+        <table class="education-table">
+          <tr>
+            <th>Level</th>
+            <th>School</th>
+            <th>Year</th>
+          </tr>
+          <tr>
+            <td><strong>Bachelor of Science in Information Technology</strong></td>
+            <td>Partido State University</td>
+            <td>2023 – Present</td>
+          </tr>
+          <tr>
+            <td><strong>Senior High School – GAS Strand</strong></td>
+            <td>Tinorongan National High School</td>
+            <td>2021 – 2023</td>
+          </tr>
+          <tr>
+            <td><strong>Junior High School</strong></td>
+            <td>Tinorongan National High School</td>
+            <td>2017 – 2021</td>
+          </tr>
+        </table>
+      </article>
+    </section>
+
+    <section id="skill-set">
+      <h2>Skill Set</h2>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <ol type="I">
+          <article class="project card">
+            <li><a href="guess_the_secret_word.html">Guess the Secret Word Game.</a></li>
+          </article>  
+
+          <article class="project card">
+            <li><a href="browser_dashboard.html">Browser Environment Dashboard.</a></li>
+          </article>
+
+          <article class="project card">
+            <li><a href="dom_traversal.html">Interactive DOM Traversal and Manipulation.</a></li>
+          </article>
+
+          <article class="project card">
+            <li><a href="canvas_shape_editor.html">Interactive Canvas Shape Editor.</a></li>
+          </article>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form action="#" method="post">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="contact">Contact:</label>
+        <input type="tel" id="contact" name="contact" pattern="[0-9]{11}" placeholder="09XXXXXXXXX" required>
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" required></textarea>
+        
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Ivan Dominic Cañizo. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

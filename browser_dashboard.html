@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Environment Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffe5b4;
+      margin: 0;
+      padding: 20px;
+      color: #000000;
+    }
+
+    header, section {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .section-title {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin: 5px 0;
+      color: #34495e;
+    }
+
+    p {
+      margin: 8px 0;
+    }
+
+    #url {
+      display: inline-block;
+      word-break: break-word;
+      max-width: 100%;
+      color: #2980b9;
+      font-weight: bold;
+    }
+
+    /* Buttons */
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .button-group .left-buttons,
+    .button-group .right-buttons {
+      display: flex;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Part C: Navigation Controls -->
+  <section>
+    <div class="section-title">C. Navigation Controls</div>
+    <div class="button-group">
+      <div class="left-buttons">
+        <button onclick="location.reload()">Reload Page</button>
+        <button onclick="location.href='https://www.example.com'">Go to Example.com</button>
+      </div>
+      <div class="right-buttons">
+        <button onclick="history.back()">Go Back</button>
+        <button onclick="history.forward()">Go Forward</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Part 0: Profile Information -->
+  <header>
+    <div class="section-title">Profile Information:</div>
+    <h2>Complete Name: Ivan Dominic L. Cañizo</h2>
+    <h2>Sex: Male</h2>
+    <h2>Address: Bolo, Tinorongan, Sagñay, Camarines Sur, Philippines</h2>
+    <h2>Course, Year, and Section: BSIT 2A</h2>
+    <h2>Name of School: Partido State University</h2>
+    <h2>Semester and Academic Year: 2nd Semester, AY 2024-2025</h2>
+    <h2>Subject Code and Title: PF2 - Event-Driven Programming</h2>
+    <h2>Name of Subject Instructor: Arjay F. Abio</h2>
+  </header>
+
+  <!-- Part A: Browser Information -->
+  <section>
+    <div class="section-title">A. Browser Information</div>
+    <p id="browserInfo"></p>
+  </section>
+
+  <!-- Part B: Page Information and Controls -->
+  <section>
+    <div class="section-title">B. Page Information and Controls</div>
+    <p>Current URL: <span id="url"></span></p>
+    <p>Hostname: <span id="hostname"></span></p>
+    <p>Page Title: <span id="pageTitle"></span></p>
+    <button onclick="changeTitle()">Change Page Title</button>
+  </section>
+
+  <script>
+    // A: Browser Information using navigator and screen
+    const browserInfo = `
+      Browser Name and Version: ${navigator.userAgent}<br>
+      Platform: ${navigator.platform}<br>
+      Java Enabled: ${navigator.javaEnabled()}<br>
+      Screen Resolution: ${screen.width} x ${screen.height}<br>
+      Available Screen Size: ${screen.availWidth} x ${screen.availHeight}<br>
+      Color Depth: ${screen.colorDepth} bits
+    `;
+    document.getElementById("browserInfo").innerHTML = browserInfo;
+
+    // B: Page Information
+    document.getElementById("url").textContent = location.href;
+    document.getElementById("hostname").textContent = location.hostname;
+    document.getElementById("pageTitle").textContent = document.title;
+
+    function changeTitle() {
+      const newTitle = prompt("Enter a new page title:");
+      if (newTitle) {
+        document.title = newTitle;
+        document.getElementById("pageTitle").textContent = newTitle;
+      }
+    }
+  </script>
+</body>
+</html>
